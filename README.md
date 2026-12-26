@@ -34,7 +34,7 @@ The API starts at http://localhost:8080
 | DELETE | /api/items/{id} | Delete a record |
 
 ## Frontend
-https://github.com/YOUR-USERNAME/nexgile-factoryiq-frontend
+https://github.com/Bharath-dev630/nexgile-factoryiq-frontend
 
 ## Limitations
 - The record endpoints are not secured
