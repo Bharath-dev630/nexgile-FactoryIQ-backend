@@ -1,21 +1,12 @@
-# Nexgile–FactoryIQ Manufacturing Excellence Portal
+# Nexgile–FactoryIQ Backend
 
-A full-stack web app for tracking manufacturing records across programs,
-production, quality, supply chain, after-sales and documents.
-
-## Features
-- Login page
-- Dashboard with record counts by module and status
-- Add, edit and delete records
-- Search by title, filter by status, pagination
-- Responsive design with a colour for each page
+REST API for the Nexgile–FactoryIQ Manufacturing Excellence Portal. It manages
+records for programs, production, quality, supply chain, after-sales and documents.
 
 ## Tech stack
-- Frontend: React, Vite, React Router, Axios, CSS
-- Backend: Java 17, Spring Boot, Spring Data JPA, Maven
-- Database: PostgreSQL (Neon)
+Java 17, Spring Boot, Spring Data JPA, Hibernate, Maven, PostgreSQL (Neon)
 
-## Environment variables (backend)
+## Environment variables
 | Name | Purpose |
 |---|---|
 | DB_URL | jdbc:postgresql://HOST/DATABASE?sslmode=require |
@@ -26,23 +17,28 @@ production, quality, supply chain, after-sales and documents.
 | APP_CORS_ORIGIN | Frontend address (optional for local use) |
 
 ## Run locally
-Backend: set the variables above, then
+Set the variables above, then run:
 
-    cd Project-Backend
     mvn spring-boot:run
 
-Frontend:
+The API starts at http://localhost:8080
 
-    cd Project-Frontend
-    npm install
-    npm run dev
+## API endpoints
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | /api/auth/login | Check username and password |
+| GET | /api/items?module=quality | List records (search, status, page) |
+| GET | /api/items/summary | Counts by module and status |
+| POST | /api/items | Add a record |
+| PUT | /api/items/{id} | Update a record |
+| DELETE | /api/items/{id} | Delete a record |
 
-Open http://localhost:5173
+## Frontend
+https://github.com/YOUR-USERNAME/nexgile-factoryiq-frontend
 
 ## Limitations
-- The login protects the screens only; the data APIs are not secured
+- The record endpoints are not secured
 - No user roles
-- Charts, approval workflows, file uploads and notifications are not built yet
 
 ## Developer
 Nalamasa Bharath
